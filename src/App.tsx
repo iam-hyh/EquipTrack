@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
+import { Sidebar, NavTab } from './components/Sidebar';
 import { DashboardView } from './components/DashboardView';
 import { InventoryView } from './components/InventoryView';
 import { CertificatesListView } from './components/CertificatesListView';
@@ -57,9 +57,17 @@ export default function App() {
     localStorage.setItem('tpi_activities', JSON.stringify(activities));
   }, [activities]);
 
-  // Navigation and Role State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'inventory' | 'certificates' | 'defects'>('dashboard');
+  // Navigation, Sidebar and Role State
+  const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [currentRole, setCurrentRole] = useState<UserRole>('engineer');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+    return localStorage.getItem('tpi_sidebar_collapsed') === 'true';
+  });
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('tpi_sidebar_collapsed', String(isSidebarCollapsed));
+  }, [isSidebarCollapsed]);
 
   // Modals
   const [isScannerOpen, setIsScannerOpen] = useState(false);
@@ -242,20 +250,35 @@ export default function App() {
     setIsCertificateOpen(true);
   };
 
+  const openDefectsCount = defects.filter(
+    (d) => d.status === 'open' || d.status === 'in_progress'
+  ).length;
+
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
-      {/* Navigation Header */}
-      <Navbar
+    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col lg:flex-row font-sans selection:bg-indigo-500 selection:text-white">
+      {/* Sidebar Navigation (Desktop rail + Mobile drawer) */}
+      <Sidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         currentRole={currentRole}
         onSelectRole={setCurrentRole}
         onOpenScanner={handleOpenScanner}
         onOpenAddEquipment={() => handleOpenAddEquipment()}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
+        isMobileOpen={isMobileSidebarOpen}
+        onOpenMobile={() => setIsMobileSidebarOpen(true)}
+        onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        counts={{
+          equipment: equipment.length,
+          certificates: inspections.length,
+          openDefects: openDefectsCount,
+        }}
       />
 
       {/* Main Content Stage */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6">
+      <main className="flex-1 min-w-0 w-full">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {activeTab === 'dashboard' && (
           <DashboardView
             equipment={equipment}
@@ -300,6 +323,7 @@ export default function App() {
             onResolveDefect={handleResolveDefect}
           />
         )}
+        </div>
       </main>
 
       {/* Modals */}

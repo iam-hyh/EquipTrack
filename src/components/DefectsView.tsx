@@ -154,14 +154,14 @@ export const DefectsView: React.FC<DefectsViewProps> = ({ defects, onResolveDefe
 
       {/* Resolve Modal */}
       {selectedDefect && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl border border-slate-200">
-            <div className="flex items-start justify-between gap-2">
-              <div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-2 sm:p-4 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div className="shrink-0 flex items-start justify-between gap-2 px-5 py-4 border-b border-slate-200">
+              <div className="min-w-0">
                 <h3 className="font-bold text-base text-slate-900">
                   Verify Defect Rectification
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5 truncate">
                   {selectedDefect.checkLabel} on <span className="font-mono text-indigo-700 font-bold">{selectedDefect.assetTag}</span>
                 </p>
               </div>
@@ -169,13 +169,13 @@ export const DefectsView: React.FC<DefectsViewProps> = ({ defects, onResolveDefe
                 type="button"
                 onClick={() => setSelectedDefect(null)}
                 title="Close modal"
-                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer"
+                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div>
+            <div className="flex-1 min-h-0 overflow-y-auto p-5">
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Rectification Notes & Verification Evidence *
               </label>
@@ -188,16 +188,16 @@ export const DefectsView: React.FC<DefectsViewProps> = ({ defects, onResolveDefe
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="shrink-0 flex justify-end gap-2 px-5 py-3.5 bg-slate-50 border-t border-slate-200">
               <button
                 onClick={() => setSelectedDefect(null)}
-                className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
+                className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-200/70 rounded-lg cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmResolve}
-                className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs"
+                className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs cursor-pointer"
               >
                 Confirm & Mark Closed
               </button>

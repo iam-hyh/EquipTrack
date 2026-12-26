@@ -126,36 +126,39 @@ export const EquipmentModal: React.FC<EquipmentModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-2 sm:p-4 backdrop-blur-xs">
+      <div className="relative w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg border border-indigo-500/30">
+        <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-3.5 bg-slate-900 text-white">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg border border-indigo-500/30 shrink-0">
               <Wrench className="w-5 h-5" />
             </div>
-            <div>
-              <h2 className="font-semibold text-lg text-slate-100">
+            <div className="min-w-0">
+              <h2 className="font-semibold text-base sm:text-lg text-slate-100 truncate">
                 {editingEquipment ? 'Edit Equipment Record' : 'Register New Equipment in Inventory'}
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-400 truncate">
                 Assign barcode, serial parameters, and safe working limits
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+            aria-label="Close modal"
+            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        {/* Form Body + Pinned Footer */}
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+          <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
           {/* Top Barcode Banner Preview */}
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-center sm:text-left">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="space-y-0.5 text-center sm:text-left">
               <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
                 Generated Asset Tag & Barcode
               </span>
@@ -267,7 +270,7 @@ export const EquipmentModal: React.FC<EquipmentModalProps> = ({
             <span className="text-xs font-semibold text-slate-700 block mb-2">
               Rated Capacity & Safe Working Limit
             </span>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr_1.4fr] gap-3">
               <div>
                 <label className="block text-[11px] text-slate-500 mb-1">Capacity Rating</label>
                 <input
@@ -351,18 +354,20 @@ export const EquipmentModal: React.FC<EquipmentModalProps> = ({
             </div>
           )}
 
-          {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+          </div>
+
+          {/* Pinned Action Buttons */}
+          <div className="shrink-0 flex flex-wrap items-center justify-end gap-3 px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition"
+              className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 rounded-lg hover:bg-slate-200/70 transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg shadow-xs transition flex items-center gap-2"
+              className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg shadow-xs transition flex items-center gap-2 cursor-pointer"
             >
               <Check className="w-4 h-4" />
               <span>{editingEquipment ? 'Update Equipment' : startInspection ? 'Register & Start Inspection' : 'Save to Inventory'}</span>

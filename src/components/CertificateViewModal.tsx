@@ -36,27 +36,27 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
   const isPassed = inspection.overallResult === 'passed' || inspection.overallResult === 'conditional';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-3 sm:p-6 backdrop-blur-xs overflow-y-auto print:p-0 print:bg-white print:static">
-      <div className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-300 overflow-hidden my-4 print:border-none print:shadow-none print:my-0">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-2 sm:p-4 backdrop-blur-xs print:p-0 print:bg-white print:static print:block">
+      <div className="relative w-full max-w-4xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-300 overflow-hidden print:max-h-none print:overflow-visible print:border-none print:shadow-none print:rounded-none">
         {/* Top Control Bar (Hidden on Print) */}
-        <div className="flex items-center justify-between px-6 py-3.5 bg-slate-900 text-white print:hidden">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-indigo-400" />
-            <span className="font-semibold text-sm">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-slate-900 text-white print:hidden">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShieldCheck className="w-5 h-5 text-indigo-400 shrink-0" />
+            <span className="font-semibold text-sm truncate">
               Official Third-Party Certificate Viewer
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={handlePrint}
-              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition"
+              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>Print / Save PDF</span>
             </button>
             <button
               onClick={handleDownload}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition border border-slate-700"
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition border border-slate-700 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Export Record</span>
@@ -64,7 +64,7 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
             <button
               onClick={onClose}
               title="Close certificate viewer"
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition border border-slate-700 ml-1 cursor-pointer"
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition border border-slate-700 cursor-pointer"
             >
               <X className="w-4 h-4" />
               <span>Close</span>
@@ -73,7 +73,7 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
         </div>
 
         {/* Certificate Document Canvas (A4 / Letter Styling) */}
-        <div className="p-8 sm:p-12 text-slate-900 space-y-8 bg-white print:p-8 font-sans">
+        <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-8 text-slate-900 space-y-6 bg-white print:overflow-visible print:p-8 font-sans">
           {/* Certificate Header */}
           <div className="border-b-2 border-slate-900 pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
@@ -224,7 +224,7 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
           </div>
 
           {/* Signatures & Accreditation Stamp */}
-          <div className="pt-6 border-t-2 border-slate-900 grid grid-cols-3 gap-6 items-end">
+          <div className="pt-6 border-t-2 border-slate-900 grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-6 items-end">
             {/* Inspector Signature */}
             <div className="space-y-1">
               <div className="h-14 flex items-end border-b border-slate-300 pb-1">
@@ -256,29 +256,30 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
             </div>
           </div>
 
-          {/* Bottom Actions Bar (Hidden during print) */}
-          <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 print:hidden">
-            <span className="text-xs text-slate-400">
-              Official Third-Party Inspection Certificate • ISO 17020 / LOLER
-            </span>
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-xs cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Print Certificate</span>
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer border border-slate-200"
-              >
-                <X className="w-4 h-4" />
-                <span>Close Viewer</span>
-              </button>
-            </div>
+        </div>
+
+        {/* Pinned Bottom Actions Bar (Hidden during print) */}
+        <div className="shrink-0 px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 print:hidden">
+          <span className="text-xs text-slate-500 text-center sm:text-left">
+            Official Third-Party Inspection Certificate • ISO 17020 / LOLER
+          </span>
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              <span>Print Certificate</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer border border-slate-300"
+            >
+              <X className="w-4 h-4" />
+              <span>Close Viewer</span>
+            </button>
           </div>
         </div>
       </div>

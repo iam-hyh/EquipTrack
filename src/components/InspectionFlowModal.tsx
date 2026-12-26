@@ -281,8 +281,8 @@ export const InspectionFlowModal: React.FC<InspectionFlowModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4 max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-2 sm:p-4 backdrop-blur-xs">
+      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white shrink-0">
           <div className="flex items-center gap-3">
@@ -342,7 +342,7 @@ export const InspectionFlowModal: React.FC<InspectionFlowModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="p-5 overflow-y-auto flex-1 space-y-6">
+        <div className="p-4 sm:p-5 overflow-y-auto flex-1 min-h-0 space-y-6">
           {currentStep === 'checklist' && (
             <div className="space-y-6">
               {/* Instructions banner */}
@@ -711,7 +711,7 @@ export const InspectionFlowModal: React.FC<InspectionFlowModalProps> = ({
 
         {/* Footer Navigation Buttons */}
         {currentStep !== 'completed' && (
-          <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+          <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
             {currentStep === 'checklist' ? (
               <>
                 <div className="text-xs text-slate-500">

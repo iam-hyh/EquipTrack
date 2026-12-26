@@ -110,24 +110,24 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-2 sm:p-4 backdrop-blur-xs">
+      <div className="relative w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg border border-indigo-500/30">
+        <div className="shrink-0 flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 bg-slate-900 text-white">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg border border-indigo-500/30 shrink-0">
               <QrCode className="w-5 h-5" />
             </div>
-            <div>
-              <h2 className="font-semibold text-lg text-slate-100">Equipment Barcode & QR Scanner</h2>
-              <p className="text-xs text-slate-400">Point at physical asset tag or choose sample below</p>
+            <div className="min-w-0">
+              <h2 className="font-semibold text-base sm:text-lg text-slate-100 truncate">Equipment Barcode & QR Scanner</h2>
+              <p className="text-xs text-slate-400 truncate">Point at physical asset tag or choose sample below</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setSoundEnabled(!soundEnabled)}
               title={soundEnabled ? 'Mute beep' : 'Enable beep'}
-              className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+              className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer"
             >
               {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
             </button>
@@ -143,9 +143,9 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
           </div>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-5">
           {/* Scanner Viewfinder / Camera Surface */}
-          <div className="relative h-64 sm:h-72 w-full bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center border border-slate-800 shadow-inner">
+          <div className="relative h-48 sm:h-56 w-full bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center border border-slate-800 shadow-inner">
             {cameraActive ? (
               <video
                 ref={videoRef}
@@ -346,20 +346,21 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             </div>
           )}
 
-          {/* Modal Footer with Close Button */}
-          <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="text-xs text-slate-400">
-              Align physical barcode with camera crosshairs or choose sample tag
-            </span>
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs border border-slate-200"
-            >
-              <X className="w-4 h-4" />
-              <span>Close Scanner</span>
-            </button>
-          </div>
+        </div>
+
+        {/* Pinned Modal Footer with Close Button */}
+        <div className="shrink-0 px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span className="text-xs text-slate-500 text-center sm:text-left">
+            Align physical barcode with camera crosshairs or choose sample tag
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full sm:w-auto px-5 py-2 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs border border-slate-300"
+          >
+            <X className="w-4 h-4" />
+            <span>Close Scanner</span>
+          </button>
         </div>
       </div>
     </div>

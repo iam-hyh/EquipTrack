@@ -21,15 +21,15 @@ export const AssetTagPrintModal: React.FC<AssetTagPrintModalProps> = ({
   const isQuarantined = equipment.status === 'quarantined' || equipment.status === 'rejected';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-xs overflow-y-auto print:p-0 print:bg-white print:static">
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-300 overflow-hidden my-4 print:border-none print:shadow-none">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-2 sm:p-4 backdrop-blur-xs print:p-0 print:bg-white print:static print:block">
+      <div className="relative w-full max-w-lg max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-300 overflow-hidden print:max-h-none print:overflow-visible print:border-none print:shadow-none print:rounded-none">
         {/* Controls (hidden when printing) */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white print:hidden">
-          <div className="flex items-center gap-2">
-            <QrCode className="w-5 h-5 text-indigo-400" />
-            <span className="font-semibold text-sm">Industrial Asset Barcode Tag</span>
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-slate-900 text-white print:hidden">
+          <div className="flex items-center gap-2 min-w-0">
+            <QrCode className="w-5 h-5 text-indigo-400 shrink-0" />
+            <span className="font-semibold text-sm truncate">Industrial Asset Barcode Tag</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => window.print()}
               className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 transition cursor-pointer"
@@ -49,7 +49,7 @@ export const AssetTagPrintModal: React.FC<AssetTagPrintModalProps> = ({
         </div>
 
         {/* Physical Label Template */}
-        <div className="p-6 sm:p-8 flex flex-col items-center justify-center bg-slate-100 print:bg-white print:p-0">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 flex flex-col items-center justify-start sm:justify-center bg-slate-100 print:overflow-visible print:bg-white print:p-0">
           <div
             className={`w-full max-w-sm bg-white rounded-xl border-4 p-5 shadow-md print:shadow-none space-y-4 ${
               isQuarantined
@@ -121,16 +121,18 @@ export const AssetTagPrintModal: React.FC<AssetTagPrintModalProps> = ({
             </div>
           </div>
 
-          {/* Bottom Close Button */}
-          <div className="mt-4 print:hidden">
-            <button
-              onClick={onClose}
-              className="px-5 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-              <span>Close Tag Preview</span>
-            </button>
-          </div>
+        </div>
+
+        {/* Pinned Bottom Close Footer */}
+        <div className="shrink-0 px-4 sm:px-5 py-3 bg-white border-t border-slate-200 flex justify-end print:hidden">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-5 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+            <span>Close Tag Preview</span>
+          </button>
         </div>
       </div>
     </div>
