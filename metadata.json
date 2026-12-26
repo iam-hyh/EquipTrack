@@ -1,0 +1,6 @@
+{
+  "name": "Equipment Inventory & Inspection Manager",
+  "description": "Inventory management system with real-time analytics dashboards, barcode and QR scanning, mobile-friendly checklists, and inspection certificate generation.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
